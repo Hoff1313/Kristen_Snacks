@@ -33,6 +33,6 @@ window.SNACKS = [
 { id: 31, name: "Fairy Bread Cake", park: "Animal Kingdom", location: "Pizzafari", image: "snack_32.png", tried: false },
 { id: 32, name: "Pretzel Bites", park: "Animal Kingdom", location: "Isle of Java", image: "snack_33.png", tried: false },
 { id: 33, name: "Chicken Goof Ups", park: "EPCOT", location: "Grab N Goof", image: "snack_34.png", tried: false },
-{ id: 34, name: "Orange Creamcheese Cinnamonroll", park: "EPCOT", location: "Kringla Bakeri", image: "snack_35.png", tried: false }
+{ id: 34, name: "Orange Cream Cheese Cinnamon Roll", park: "EPCOT", location: "Kringla Bakeri", image: "snack_35.png", tried: false }
 
 ];
