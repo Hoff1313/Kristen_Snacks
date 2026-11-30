@@ -1,75 +1,191 @@
+/* Winter holiday theme */
+:root {
+  --pine: #1f4d3a;
+  --pine-deep: #163a2c;
+  --frost: #e7eef3;
+  --snow: #fffdf8;
+  --berry: #b3263a;
+  --berry-deep: #8e1c2d;
+  --gold: #d9a640;
+  --ink: #23312c;
+  --muted: #5d6b66;
+}
+
+* { box-sizing: border-box; }
+
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: #fff7f2;
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+  background: var(--frost);
+  color: var(--ink);
   text-align: center;
-  padding: 20px;
   margin: 0;
+  min-height: 100vh;
 }
 
-h1 {
-  margin-bottom: 20px;
+/* Header: pine band, string lights, snowdrift edge */
+.masthead {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 0%, #2c6a50 0%, var(--pine) 55%, var(--pine-deep) 100%);
+  color: var(--snow);
+  padding: 46px 20px 64px;
+  overflow: hidden;
 }
 
-.filters {
-  margin-bottom: 20px;
+.masthead h1 {
+  font-family: "Berkshire Swash", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 7vw, 58px);
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.25);
 }
 
-.filter-group {
-  margin-bottom: 10px;
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #cfe3d8;
 }
+
+.drift {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  width: 100%;
+  height: 42px;
+  fill: var(--frost);
+}
+
+/* String of lights across the top */
+.lights {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 26px;
+  background:
+    radial-gradient(circle at 50% 70%, var(--berry) 0 5px, transparent 6px) 0 0 / 96px 26px repeat-x,
+    radial-gradient(circle at 50% 70%, var(--gold) 0 5px, transparent 6px) 24px 0 / 96px 26px repeat-x,
+    radial-gradient(circle at 50% 70%, #4fb3d9 0 5px, transparent 6px) 48px 0 / 96px 26px repeat-x,
+    radial-gradient(circle at 50% 70%, #f2f2f2 0 5px, transparent 6px) 72px 0 / 96px 26px repeat-x;
+  filter: drop-shadow(0 0 4px rgba(255, 230, 150, 0.7));
+}
+.lights::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 14px;
+  border-bottom: 2px solid rgba(0,0,0,0.35);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+/* Snowfall */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+.snow span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(120, 150, 170, 0.5);
+  animation-name: fall, sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+@keyframes fall { to { transform: translateY(105vh); } }
+@keyframes sway { from { margin-left: -14px; } to { margin-left: 14px; } }
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 20px 48px;
+}
+
+/* Filters */
+.filters { margin-bottom: 22px; }
+.filter-group { margin-bottom: 8px; }
 
 button {
-  padding: 10px;
-  margin: 5px;
-  border-radius: 12px;
-  border: none;
-  background: #ff7a7a;
-  color: white;
+  font-family: inherit;
+  padding: 9px 16px;
+  margin: 4px;
+  border-radius: 999px;
+  border: 2px solid var(--berry);
+  background: var(--snow);
+  color: var(--berry);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
 }
-
-button:hover {
-  background: #ff4d4d;
-}
-
+button:hover { background: #fbe9ec; }
 button.active {
-  background: #222;
+  background: var(--berry);
+  color: var(--snow);
+}
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
 
+/* Snack cards */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 15px;
+  gap: 18px;
+  position: relative;
+  z-index: 6;
 }
 
 .card {
-  background: white;
-  padding: 10px;
-  border-radius: 15px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: relative;
+  background: var(--snow);
+  padding: 10px 10px 14px;
+  border-radius: 16px;
+  border: 1px solid #d5e0e6;
+  box-shadow: 0 6px 16px rgba(31, 77, 58, 0.10);
 }
 
 .card img {
   width: 100%;
-  border-radius: 10px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 11px;
+  display: block;
 }
 
 .card h3 {
-  margin: 12px 0 6px;
+  margin: 12px 6px 4px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 .park {
-  font-weight: 700;
-  color: #ff4d4d;
-  font-size: 14px;
+  font-weight: 800;
+  color: var(--pine);
+  font-size: 13px;
 }
 
 .location {
-  color: #666;
+  color: var(--muted);
   font-style: italic;
   font-size: 13px;
   margin-bottom: 8px;
+}
+
+.note {
+  display: inline-block;
+  background: #e3f1e8;
+  color: var(--pine);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
 }
 
 .links {
@@ -82,34 +198,56 @@ button.active {
 
 .mapBtn {
   display: inline-block;
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
   text-decoration: none;
   color: white;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
-
-.disneyBtn {
-  background: #0b5ed7;
-}
-
-.googleBtn {
-  background: #34a853;
-}
+.googleBtn { background: var(--pine); }
+.googleBtn:hover { background: var(--pine-deep); }
+.disneyBtn { background: #0b5ed7; }
 
 label {
-  display: block;
-  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--berry);
 }
 
-.note {
-  display: inline-block;
-  background: #e8f5ec;
-  color: #1e6b3c;
+/* Tried snacks get a gold ribbon */
+.card.tried {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold), 0 6px 16px rgba(31, 77, 58, 0.10);
+}
+.card.tried::after {
+  content: "Tried 🎉";
+  position: absolute;
+  top: 18px;
+  right: -6px;
+  background: var(--gold);
+  color: #3b2a07;
+  font-weight: 800;
   font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 6px 0 0 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 600px) {
+  .masthead { padding: 40px 14px 58px; }
+  main { padding: 14px 12px 40px; }
+  button { padding: 8px 12px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
 }

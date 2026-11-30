@@ -3,39 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f4d3a">
   <title>Disney Snack Tracker</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<h1>Disney Snack Tracker</h1>
+<div class="snow" aria-hidden="true"></div>
 
-<div class="filters">
+<header class="masthead">
+  <div class="lights" aria-hidden="true"></div>
+  <h1>Disney Snack Tracker</h1>
+  <p class="subtitle">Holiday edition · December 2026</p>
+  <svg class="drift" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,30 C80,5 160,50 260,28 C360,6 430,48 540,30 C650,12 720,52 830,30 C940,8 1020,46 1110,26 C1150,18 1180,22 1200,26 L1200,60 L0,60 Z"/>
+  </svg>
+</header>
 
-  <div id="park-group" class="filter-group">
-    <button id="park-all" onclick="setPark('all')">All</button>
-    <button id="park-Magic Kingdom" onclick="setPark('Magic Kingdom')">Magic Kingdom</button>
-    <button id="park-EPCOT" onclick="setPark('EPCOT')">EPCOT</button>
-    <button id="park-Hollywood Studios" onclick="setPark('Hollywood Studios')">Hollywood</button>
-    <button id="park-Animal Kingdom" onclick="setPark('Animal Kingdom')">Animal Kingdom</button>
-    <button id="park-Disney Springs" onclick="setPark('Disney Springs')">Disney Springs</button>
-    <button id="park-Resort" onclick="setPark('Resort')">Resorts</button>
+<main>
+  <div class="filters">
+    <div id="park-group" class="filter-group" aria-label="Filter by park">
+      <button id="park-all" onclick="setPark('all')">All</button>
+      <button id="park-Magic Kingdom" onclick="setPark('Magic Kingdom')">Magic Kingdom</button>
+      <button id="park-EPCOT" onclick="setPark('EPCOT')">EPCOT</button>
+      <button id="park-Hollywood Studios" onclick="setPark('Hollywood Studios')">Hollywood</button>
+      <button id="park-Animal Kingdom" onclick="setPark('Animal Kingdom')">Animal Kingdom</button>
+      <button id="park-Disney Springs" onclick="setPark('Disney Springs')">Disney Springs</button>
+      <button id="park-Resort" onclick="setPark('Resort')">Resorts</button>
+    </div>
+
+    <div id="tried-group" class="filter-group" aria-label="Filter by tried">
+      <button id="tried-all" onclick="setTried('all')">All</button>
+      <button id="tried-true" onclick="setTried(true)">Tried ✅</button>
+      <button id="tried-false" onclick="setTried(false)">Not Tried</button>
+    </div>
   </div>
 
-  <div id="tried-group" class="filter-group">
-    <button id="tried-all" onclick="setTried('all')">All</button>
-    <button id="tried-true" onclick="setTried(true)">Tried ✅</button>
-    <button id="tried-false" onclick="setTried(false)">Not Tried</button>
-  </div>
-
-</div>
-
-<div id="snackGrid" class="grid"></div>
+  <div id="snackGrid" class="grid"></div>
+</main>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>
+  // Gentle snowfall (skipped if the device asks for reduced motion)
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var snow = document.querySelector('.snow');
+    var count = window.innerWidth < 600 ? 22 : 40;
+    for (var i = 0; i < count; i++) {
+      var f = document.createElement('span');
+      var size = 3 + Math.random() * 6;
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.width = f.style.height = size + 'px';
+      f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      f.style.animationDuration = (9 + Math.random() * 12) + 's, ' + (3 + Math.random() * 4) + 's';
+      f.style.animationDelay = (-Math.random() * 20) + 's, ' + (-Math.random() * 5) + 's';
+      snow.appendChild(f);
+    }
+  })();
+</script>
 
 </body>
 </html>

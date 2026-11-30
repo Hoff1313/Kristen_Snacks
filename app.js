@@ -100,7 +100,7 @@ function render() {
     const mapLink = buildGoogleMapLink(snack);
 
     const card = document.createElement("div");
-    card.className = "card";
+    card.className = snack.tried ? "card tried" : "card";
 
     card.innerHTML = `
       <img src="${snack.image}">
