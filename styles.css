@@ -102,3 +102,14 @@ label {
   display: block;
   margin-top: 10px;
 }
+
+.note {
+  display: inline-block;
+  background: #e8f5ec;
+  color: #1e6b3c;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}

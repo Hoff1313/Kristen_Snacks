@@ -32,7 +32,7 @@ function isResortPark(value) {
   const p = normalizePark(value);
   return p.includes("resort") || p.includes("polynesian") || p.includes("port orleans") ||
          p.includes("pop century") || p.includes("riviera") || p.includes("contemporary") ||
-         p.includes("grand floridian");
+         p.includes("grand floridian") || p.includes("boardwalk");
 }
 
 function setPark(park) {
@@ -107,6 +107,7 @@ function render() {
       <h3>${snack.name}</h3>
       <div class="park">${snack.park}</div>
       <div class="location">${snack.location || ""}</div>
+      ${snack.note ? `<div class="note">🎄 ${snack.note}</div>` : ""}
 
       <div class="links">
         <a href="${mapLink}" target="_blank" class="mapBtn googleBtn">🗺 Open in Maps</a>
