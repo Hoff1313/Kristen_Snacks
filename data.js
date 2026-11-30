@@ -60,12 +60,12 @@ window.SNACKS = [
 { id: 60, name: "Mickey Gingerbread Marshmallow Pop", park: "Resort", location: "Bayview Gifts (Contemporary)", note: "Holiday treat (new)", image: "holiday_60.svg", tried: false },
 
 // ---- Added Nov 30 ----
-{ id: 61, name: "Beignets", park: "Resort", location: "Old Key West", image: "snack_61.png", tried: false },
-{ id: 62, name: "Lobster Roll", park: "Resort", location: "Old Key West", image: "snack_62.png", tried: false },
-{ id: 63, name: "Key Lime Pie Dole Whip", park: "Resort", location: "Old Key West", image: "snack_63.png", tried: false },
-{ id: 64, name: "Key Lime Pie on a Stick", park: "Resort", location: "Old Key West", image: "snack_64.png", tried: false },
-{ id: 65, name: "Key Lime Pie", park: "Resort", location: "Old Key West", image: "snack_65.png", tried: false },
-{ id: 66, name: "Cookie Butter Churro", park: "Hollywood Studios", location: "Hollywood Studios", image: "snack_66.png", tried: false },
-{ id: 67, name: "Charcuterie", park: "Magic Kingdom", location: "Diamond Horseshoe", image: "snack_67.png", tried: false }
+{ id: 61, name: "Beignets", park: "Resort", location: "Scat Cats Club Cafe (Port Orleans French Quarter)", image: "snack_61.png", tried: false },
+{ id: 62, name: "Lobster Roll", park: "Magic Kingdom", location: "Columbia Harbour House", image: "snack_62.png", tried: false },
+{ id: 63, name: "Key Lime Pie Dole Whip", park: "Resort", location: "Goods Food to Go (Old Key West)", image: "snack_63.png", tried: false },
+{ id: 64, name: "Key Lime Pie on a Stick", park: "Resort", location: "Goods Food to Go (Old Key West)", image: "snack_64.png", tried: false },
+{ id: 65, name: "Key Lime Pie", park: "Resort", location: "Olivias Cafe (Old Key West)", image: "snack_65.png", tried: false },
+{ id: 66, name: "Cookie Butter Churro", park: "Hollywood Studios", location: "Ice Cold Hydraulics", image: "snack_66.png", tried: false },
+{ id: 67, name: "Charcuterie", park: "Magic Kingdom", location: "Diamond Horseshoe Lounge", image: "snack_67.png", tried: false }
 
 ];
